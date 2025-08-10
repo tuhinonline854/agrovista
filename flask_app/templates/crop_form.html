@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Crop Recommendation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at center, #e1f5fe, #b2ebf2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .form-container {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #006064;
+    }
+    .form-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .form-group {
+      position: relative;
+      flex: 1 1 calc(50% - 10px);
+    }
+    .form-group.full { flex: 1 1 100%; }
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      background-color: rgba(255, 255, 255, 0.6);
+      font-size: 1rem;
+      outline: none;
+    }
+    .form-group label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 0.95rem;
+      color: #555;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      left: 10px;
+      background: #e1f5fe;
+      padding: 0 6px;
+      font-size: 0.75rem;
+      color: #00796b;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4db6ac, #00796b);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #26a69a, #004d40);
+    }
+    @media (max-width: 600px) {
+      .form-group { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h1>Crop Recommendation</h1>
+  <form action="/predict_crop" method="POST" onsubmit="return validateForm();">
+    <div class="form-grid">
+      <div class="form-group">
+        <input type="number" step="any" id="N" name="N" placeholder=" " required>
+        <label for="N">Nitrogen (N)</label>
+      </div>
+      <div class="form-group">
+        <input type="number" step="any" id="P" name="P" placeholder=" " required>
+        <label for="P">Phosphorus (P)</label>
+      </div>
+      <div class="form-group">
+        <input type="number" step="any" id="K" name="K" placeholder=" " required>
+        <label for="K">Potassium (K)</label>
+      </div>
+      <div class="form-group">
+        <input type="number" step="any" id="temperature" name="temperature" placeholder=" " required>
+        <label for="temperature">Temperature (°C)</label>
+      </div>
+      <div class="form-group">
+        <input type="number" step="any" id="humidity" name="humidity" placeholder=" " required>
+        <label for="humidity">Humidity (%)</label>
+      </div>
+      <div class="form-group">
+        <input type="number" step="any" id="ph" name="ph" placeholder=" " required>
+        <label for="ph">pH Value</label>
+      </div>
+      <div class="form-group full">
+        <input type="number" step="any" id="rainfall" name="rainfall" placeholder=" " required>
+        <label for="rainfall">Rainfall (mm)</label>
+      </div>
+    </div>
+    <button type="submit" class="submit-btn">Recommend Crop</button>
+  </form>
+</div>
+
+<script>
+function validateForm() {
+  const N = parseFloat(document.getElementById("N").value);
+  const P = parseFloat(document.getElementById("P").value);
+  const K = parseFloat(document.getElementById("K").value);
+  const temperature = parseFloat(document.getElementById("temperature").value);
+  const humidity = parseFloat(document.getElementById("humidity").value);
+  const ph = parseFloat(document.getElementById("ph").value);
+  const rainfall = parseFloat(document.getElementById("rainfall").value);
+
+  if (N < 0 || N > 500 || P < 0 || P > 500 || K < 0 || K > 500) {
+    alert("N, P, and K must be between 0 and 500.");
+    return false;
+  }
+  if (temperature < 0 || temperature > 60) {
+    alert("Temperature must be between 0°C and 60°C.");
+    return false;
+  }
+  if (humidity < 0 || humidity > 100) {
+    alert("Humidity must be between 0% and 100%.");
+    return false;
+  }
+  if (ph < 0 || ph > 14) {
+    alert("pH must be between 0 and 14.");
+    return false;
+  }
+  if (rainfall < 0 || rainfall > 1000) {
+    alert("Rainfall must be between 0 and 1000 mm.");
+    return false;
+  }
+  return true;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leaf Disease Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at center, #f0fdfa, #a7ffeb);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #00695c;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 30px;
+    }
+
+    .file-upload {
+      position: relative;
+      border: 2px dashed #0097a7;
+      border-radius: 14px;
+      padding: 30px;
+      transition: border-color 0.3s ease;
+      background-color: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .file-upload:hover {
+      border-color: #00796b;
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-upload-label {
+      font-weight: 500;
+      color: #00796b;
+      font-size: 1rem;
+    }
+
+    #file-name {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #0288d1;
+    }
+
+    #preview {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4db6ac, #00796b);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin-top: 25px;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #26a69a, #004d40);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Leaf Disease Detection</h1>
+    <p>Upload an image of a plant leaf to detect diseases using AI.</p>
+    <form action="/predict_disease" method="POST" enctype="multipart/form-data">
+      <div class="file-upload">
+        <input type="file" id="leaf_image" name="leaf_image" accept="image/*" required>
+        <div class="file-upload-label">Click or drag to upload leaf image</div>
+        <div id="file-name"></div>
+      </div>
+      <img id="preview" alt="Image Preview" />
+      <button type="submit" class="submit-btn">Detect Disease</button>
+    </form>
+  </div>
+
+  <script>
+    const input = document.getElementById('leaf_image');
+    const preview = document.getElementById('preview');
+    const fileNameDisplay = document.getElementById('file-name');
+
+    input.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        fileNameDisplay.textContent = 'Selected: ' + file.name;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.setAttribute('src', e.target.result);
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        fileNameDisplay.textContent = '';
+        preview.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
